@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantin Kampus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+        }
+        h1 {
+            text-align: center;
+            color: #166534;
+        }
+        .menu {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            gap: 10px;
+        }
+        input[type=number] {
+            width: 65px;
+            padding: 7px;
+        }
+        select, button {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+        }
+        button {
+            background: #16a34a;
+            color: white;
+            width: 100%;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        .hasil {
+            background: #ecfdf5;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🍽️ KANTIN KAMPUS</h1>
+    <p style="text-align:center">Pesan makanan dan minuman favoritmu!</p>
+
+    <form method="POST">
+        <h3>Daftar Menu</h3>
+
+        {% for item in menu %}
+        <div class="menu">
+            <span>{{ item.nama }}<br>
+            Rp{{ "{:,.0f}".format(item.harga) }}</span>
+            <input type="number" name="{{ loop.index0 }}"
+                   min="0" value="0">
+        </div>
+        {% endfor %}
+
+        <h3>Diskon</h3>
+        <select name="diskon">
+            <option value="0">Tanpa Diskon</option>
+            <option value="5">5%</option>
+            <option value="10">10%</option>
+            <option value="15">15%</option>
+            <option value="20">20%</option>
+        </select>
+
+        <button type="submit">Hitung Pesanan</button>
+    </form>
+
+    {% if hasil %}
+    <div class="hasil">
+        <h3>Rincian Pesanan</h3>
+        {% for item in hasil %}
+        <p>{{ item.nama }} × {{ item.jumlah }} =
+        Rp{{ "{:,.0f}".format(item.subtotal) }}</p>
+        {% endfor %}
+        <hr>
+        <p>Total: Rp{{ "{:,.0f}".format(total) }}</p>
+        <p>Potongan: Rp{{ "{:,.0f}".format(diskon) }}</p>
+        <h3>Total Bayar: Rp{{ "{:,.0f}".format(total_bayar) }}</h3>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
